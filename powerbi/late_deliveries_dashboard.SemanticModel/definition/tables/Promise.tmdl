@@ -1,0 +1,30 @@
+table Promise
+	lineageTag: 7f0243b1-9843-4da2-a615-c2a6d02b4b02
+
+	column shipping_mode
+		dataType: string
+		lineageTag: 2bd92e1b-f6b0-4f90-9906-cf2e17f9816c
+		summarizeBy: none
+		sourceColumn: shipping_mode
+
+	column promised_days
+		dataType: int64
+		lineageTag: f3ac16a8-ba67-4192-a72d-618a39e8b496
+		summarizeBy: none
+		sourceColumn: promised_days
+
+	column realistic_promise_days
+		dataType: int64
+		lineageTag: 5e80a1cf-1fc0-45fa-a609-9cdc87b648e7
+		summarizeBy: none
+		sourceColumn: realistic_promise_days
+
+	partition Promise = m
+		mode: import
+		source =
+				let
+				    T = #table(type table [shipping_mode = text, promised_days = Int64.Type, realistic_promise_days = Int64.Type],
+				        {{"First Class", 1, 2}, {"Second Class", 2, 5}, {"Same Day", 0, 1}, {"Standard Class", 4, 6}})
+				in
+				    T
+

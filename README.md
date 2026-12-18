@@ -9,6 +9,9 @@ Analysis of 180,000 order lines from a global retailer to understand **why order
 - Orders placed after 12:00 are late more often (60% vs 54%): a processing cut-off effect.
 - Best model (random forest / gradient boosting, information available at order time only, no data leakage): **72% accuracy, ROC AUC 0.77, 89% precision** on orders flagged as late, vs 57% for a naive baseline.
 
+## Power BI dashboard
+A 4-page Power BI report on the same data (overview, root causes, what-if on promised lead times, business impact), with a star schema, Power Query and DAX measures: see [`powerbi/`](powerbi/).
+
 ## Methods
 - Data cleaning and feature engineering with **pandas** (personal data columns dropped)
 - Business questions answered in **SQL** (SQLite)

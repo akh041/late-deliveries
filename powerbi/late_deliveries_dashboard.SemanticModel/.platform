@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "late_deliveries_dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f27bb73f-b317-4f45-9939-3919bca995cb"
+  }
+}

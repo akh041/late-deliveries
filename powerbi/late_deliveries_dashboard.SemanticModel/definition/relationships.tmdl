@@ -1,0 +1,8 @@
+relationship orders_Calendar
+	fromColumn: orders.order_date
+	toColumn: Calendar.Date
+
+relationship orders_Promise
+	fromColumn: orders.shipping_mode
+	toColumn: Promise.shipping_mode
+

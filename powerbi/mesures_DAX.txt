@@ -1,0 +1,48 @@
+// ===== Mesures à créer dans la table "orders" (Accueil > Nouvelle mesure) =====
+// Copier-coller chaque bloc tel quel, une mesure à la fois.
+
+Order lines = COUNTROWS ( orders )
+
+Orders = DISTINCTCOUNT ( orders[order_id] )
+
+Sales = SUM ( orders[sales] )
+
+Profit = SUM ( orders[profit] )
+
+Late rate = AVERAGE ( orders[late] )
+
+Late order lines = SUM ( orders[late] )
+
+Avg delay when late (days) =
+CALCULATE ( AVERAGE ( orders[delay_days] ), orders[late] = 1 )
+
+Avg promised lead time (days) = AVERAGE ( orders[scheduled_days] )
+
+Avg actual lead time (days) = AVERAGE ( orders[real_days] )
+
+Sales delivered late = CALCULATE ( [Sales], orders[late] = 1 )
+
+% sales delivered late = DIVIDE ( [Sales delivered late], [Sales] )
+
+Late rate with realistic promise = AVERAGE ( orders[late_if_realistic] )
+
+Late lines avoided =
+[Late order lines] - SUM ( orders[late_if_realistic] )
+
+Late rate vs previous month =
+VAR cur = [Late rate]
+VAR prev = CALCULATE ( [Late rate], DATEADD ( 'Calendar'[Date], -1, MONTH ) )
+RETURN cur - prev
+
+
+// ===== Table de dates (Modélisation > Nouvelle table) =====
+Calendar =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2015, 1, 1 ), DATE ( 2018, 1, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Month number", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "YYYY-MM" ),
+    "Weekday", FORMAT ( [Date], "ddd" )
+)
+// Puis : relier Calendar[Date] à orders[order_date] (vue Modèle, glisser-déposer),
+// et marquer Calendar comme table de dates (clic droit > Marquer comme table de dates).

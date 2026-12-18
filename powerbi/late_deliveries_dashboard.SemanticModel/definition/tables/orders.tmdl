@@ -1,0 +1,189 @@
+table orders
+	lineageTag: 90116329-1d5e-4f0a-b6dc-9f1a9912fb60
+
+	measure 'Order lines' = COUNTROWS ( orders )
+		formatString: #,0
+		lineageTag: 77d46531-0eef-452c-95c6-f671abf707da
+
+	measure Orders = DISTINCTCOUNT ( orders[order_id] )
+		formatString: #,0
+		lineageTag: 5ddb7af2-ddf3-4890-9c94-58eae81314be
+
+	measure 'Total sales' = SUM ( orders[sales] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 216ad538-16a6-414d-882a-6cbe7b925688
+
+	measure 'Total profit' = SUM ( orders[profit] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 3f2dd907-8e8c-4562-8e65-da7040e26e89
+
+	measure 'Late rate' = AVERAGE ( orders[late] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7434b646-caf5-4947-9aff-9e105322ca57
+
+	measure 'Late order lines' = SUM ( orders[late] )
+		formatString: #,0
+		lineageTag: 34bcb386-0d90-4f5c-8338-ed9f6c295073
+
+	measure 'Avg delay when late (days)' = CALCULATE ( AVERAGE ( orders[delay_days] ), orders[late] = 1 )
+		formatString: 0.00
+		lineageTag: 067154e0-15c8-420c-b051-d0cc91735f77
+
+	measure 'Avg promised lead time (days)' = AVERAGE ( orders[scheduled_days] )
+		formatString: 0.0
+		lineageTag: d40a5c81-bc68-4aaf-9b84-e5a880367535
+
+	measure 'Avg actual lead time (days)' = AVERAGE ( orders[real_days] )
+		formatString: 0.0
+		lineageTag: 27ff02c2-fc4e-4dae-8427-765ba1222893
+
+	measure 'Sales delivered late' = CALCULATE ( [Total sales], orders[late] = 1 )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 792091c0-1595-42ac-a31b-919c50ffcf5a
+
+	measure '% sales delivered late' = DIVIDE ( [Sales delivered late], [Total sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7aa7c958-eb07-4bfb-85f8-2a267b6db5df
+
+	measure 'Late rate with realistic promise' = AVERAGE ( orders[late_if_realistic] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4f5cea57-37f3-429f-bf4e-e25eabc4c7e0
+
+	measure 'Late lines avoided' = [Late order lines] - SUM ( orders[late_if_realistic] )
+		formatString: #,0
+		lineageTag: bdd84fe5-e314-46d8-b484-408719e7cd87
+
+	measure 'Late rate vs previous month' =
+			VAR cur = [Late rate]
+			VAR prev = CALCULATE ( [Late rate], DATEADD ( 'Calendar'[Date], -1, MONTH ) )
+			RETURN cur - prev
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 48c22794-12cb-42a5-9b57-ce6e48addc0b
+
+	column order_id
+		dataType: int64
+		lineageTag: f3369c94-21d1-4f7b-965d-6e8d85ace78e
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1873e81c-fbcd-4fa6-9316-ab9e877ca99e
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_hour
+		dataType: int64
+		lineageTag: 6c128f86-a683-45b1-979b-48bc89c7d96f
+		summarizeBy: none
+		sourceColumn: order_hour
+
+	column order_period
+		dataType: string
+		lineageTag: b9124319-6716-45ec-bc6e-8ef1777139c1
+		summarizeBy: none
+		sourceColumn: order_period
+
+	column shipping_mode
+		dataType: string
+		lineageTag: d4228b12-f51a-4314-b274-533c04a091d7
+		summarizeBy: none
+		sourceColumn: shipping_mode
+
+	column scheduled_days
+		dataType: int64
+		lineageTag: 006fece7-8ab2-4a3d-8f83-3bd97deb0e11
+		summarizeBy: none
+		sourceColumn: scheduled_days
+
+	column real_days
+		dataType: int64
+		lineageTag: f3ec19b9-fc3a-417f-a7b9-0599bafb0a48
+		summarizeBy: none
+		sourceColumn: real_days
+
+	column delay_days
+		dataType: int64
+		lineageTag: cdce77ea-85df-4b02-9551-bdb0b33f5077
+		summarizeBy: none
+		sourceColumn: delay_days
+
+	column late
+		dataType: int64
+		lineageTag: 5c64fc9e-6ded-4449-8a3e-10e2df5b37f1
+		summarizeBy: none
+		sourceColumn: late
+
+	column delivery_status
+		dataType: string
+		lineageTag: c64a9acc-8167-49fa-8f92-42737636dbab
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+	column market
+		dataType: string
+		lineageTag: 7d593af9-9c4d-4bb3-8acd-1113bc85807f
+		summarizeBy: none
+		sourceColumn: market
+
+	column order_region
+		dataType: string
+		lineageTag: 3d136610-fd4f-48ca-8b1a-5eaab443e401
+		summarizeBy: none
+		sourceColumn: order_region
+
+	column customer_segment
+		dataType: string
+		lineageTag: d81d861e-137a-446e-b5c8-3fa306ccf466
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+	column department
+		dataType: string
+		lineageTag: 1d0d1709-ce82-49ae-9de3-c44f528ea57a
+		summarizeBy: none
+		sourceColumn: department
+
+	column category
+		dataType: string
+		lineageTag: 2bdff570-80e3-499e-84fb-2107ab740305
+		summarizeBy: none
+		sourceColumn: category
+
+	column quantity
+		dataType: int64
+		lineageTag: 9bc6a2f7-1642-44f9-b04f-64dba0cb0a4e
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column sales
+		dataType: double
+		lineageTag: 51da5836-88ab-4729-8ba2-0df6855addce
+		summarizeBy: sum
+		sourceColumn: sales
+
+	column profit
+		dataType: double
+		lineageTag: 4a8d9a8d-35dd-428f-85a6-53ec52726cc9
+		summarizeBy: sum
+		sourceColumn: profit
+
+	column late_if_realistic
+		dataType: int64
+		lineageTag: 5778487a-ef07-40eb-9ccd-2bf8638bc02f
+		summarizeBy: none
+		sourceColumn: late_if_realistic
+
+	partition orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\aksel\Desktop\AKsel\projet_powerbi\orders_clean_pbi.csv"),[Delimiter=",", Columns=19, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", Int64.Type}, {"order_date", type date}, {"order_hour", Int64.Type}, {"order_period", type text}, {"shipping_mode", type text}, {"scheduled_days", Int64.Type}, {"real_days", Int64.Type}, {"delay_days", Int64.Type}, {"late", Int64.Type}, {"delivery_status", type text}, {"market", type text}, {"order_region", type text}, {"customer_segment", type text}, {"department", type text}, {"category", type text}, {"quantity", Int64.Type}, {"sales", type number}, {"profit", type number}, {"late_if_realistic", Int64.Type}}, "en-US")
+				in
+				    Typed
+
